@@ -5,20 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pedro Paulo — Desenvolvedor back-end</title>
   <meta name="description" content="Portfólio de Pedro Paulo, estudante de Análise e Desenvolvimento de Sistemas na FATEC Mogi das Cruzes. Projetos em Java, Spring Boot, React e JavaScript.">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#04101f">
+  <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Pedro Paulo — Desenvolvedor back-end">
   <meta property="og:description" content="Projetos em Java, Spring Boot, React e JavaScript.">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23fff'/%3E%3Ctext x='16' y='24' font-size='22' font-weight='800' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' fill='%23000'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='8' fill='%2307192e' stroke='%234cc9ff' stroke-opacity='.55'/%3E%3Ctext x='16' y='23' font-size='19' font-weight='800' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' fill='%237ee0ff'%3EP%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/hero.jpg">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
+  <div class="aurora" aria-hidden="true"></div>
   <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="world-shade" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
   <a class="skip" href="#sobre">Pular para o conteúdo</a>
 
   <header class="top" id="top">
@@ -31,10 +36,15 @@
       <a href="#portfolio">Portfólio</a>
       <a href="#contato">Contato</a>
     </nav>
+    <span class="progress" id="progress" aria-hidden="true"></span>
   </header>
 
   <main>
     <section class="hero" id="inicio">
+      <div class="hero-top">
+        <p class="status"><span class="pulse" aria-hidden="true"></span>Disponível para estágio e júnior</p>
+        <p class="hero-loc">Mogi das Cruzes · SP</p>
+      </div>
       <h1>
         <span class="line" style="--i:0"><span>Pedro</span></span>
         <span class="line" style="--i:1"><span>Paulo</span></span>
@@ -56,11 +66,20 @@
           </a>
         </li>
       </ul>
+      <a class="scroll-cue" href="#sobre" aria-label="Rolar para a seção Sobre">
+        <span>Role para explorar</span>
+        <i aria-hidden="true"></i>
+      </a>
     </section>
 
+    <div class="ticker-wrap" aria-hidden="true">
+      <div class="ticker-track" id="ticker-track"></div>
+    </div>
+
     <section class="section" id="sobre" aria-labelledby="sobre-titulo">
-      <h2 id="sobre-titulo">Um pouco sobre o meu trabalho</h2>
-      <div class="about">
+      <p class="eyebrow" data-reveal>01 — Sobre</p>
+      <h2 id="sobre-titulo" data-reveal style="--d:80ms">Um pouco sobre o meu trabalho</h2>
+      <div class="about" data-stagger>
         <div class="about-text">
           <p>
             Estudo Análise e Desenvolvimento de Sistemas na FATEC Mogi das Cruzes e trabalho principalmente com
@@ -85,16 +104,17 @@
           </dl>
         </div>
       </div>
-      <div class="stack" id="stack"></div>
+      <div class="stack" id="stack" data-stagger></div>
     </section>
 
     <section class="section" id="resumo" aria-labelledby="resumo-titulo">
-      <h2 id="resumo-titulo">Minha trajetória até aqui</h2>
-      <ol class="timeline">
+      <p class="eyebrow" data-reveal>02 — Trajetória</p>
+      <h2 id="resumo-titulo" data-reveal style="--d:80ms">Minha trajetória até aqui</h2>
+      <ol class="timeline" data-stagger>
         <li>
           <time>2025 a 2028 (previsto)</time>
           <h3>Análise e Desenvolvimento de Sistemas</h3>
-          <p>FATEC Mogi das Cruzes. Graduação tecnológa em andamento, com foco em desenvolvimento de software.</p>
+          <p>FATEC Mogi das Cruzes. Graduação tecnóloga em andamento, com foco em desenvolvimento de software.</p>
         </li>
         <li>
           <time>Em andamento</time>
@@ -109,8 +129,9 @@
       </ol>
 
       <div class="services">
-        <h2>O que eu faço</h2>
-        <div class="service-grid">
+        <p class="eyebrow" data-reveal>Serviços</p>
+        <h2 data-reveal style="--d:80ms">O que eu faço</h2>
+        <div class="service-grid" data-stagger>
           <article>
             <h3>APIs REST</h3>
             <p>Back-ends com Java, Spring Boot e JPA, com autenticação JWT e banco de dados MySQL.</p>
@@ -126,7 +147,7 @@
         </div>
       </div>
 
-      <div class="counters">
+      <div class="counters" data-stagger>
         <div><strong data-count="4">0</strong><span>projetos em destaque</span></div>
         <div><strong id="repo-count" data-count="24">0</strong><span>repositórios públicos no GitHub</span></div>
       </div>
@@ -134,17 +155,21 @@
 
     <section class="section" id="portfolio" aria-labelledby="portfolio-titulo">
       <div class="section-head">
-        <h2 id="portfolio-titulo">Confira alguns projetos</h2>
-        <p>Clique em um projeto para ver os detalhes.</p>
+        <div>
+          <p class="eyebrow" data-reveal>03 — Portfólio</p>
+          <h2 id="portfolio-titulo" data-reveal style="--d:80ms">Confira alguns projetos</h2>
+        </div>
+        <p data-reveal style="--d:160ms">Clique em um projeto para ver os detalhes.</p>
       </div>
       <ul class="grid" id="projects"></ul>
       <noscript><p class="muted">Ative o JavaScript para ver os projetos, ou acesse <a href="https://github.com/pedropaulosil">github.com/pedropaulosil</a>.</p></noscript>
     </section>
 
     <section class="section contact" id="contato" aria-labelledby="contato-titulo">
-      <h2 id="contato-titulo">Vamos lá?</h2>
-      <p class="lead">Se você tem uma vaga de estágio ou júnior, ou quer trocar uma ideia sobre algum projeto, me chame.</p>
-      <div class="actions">
+      <p class="eyebrow" data-reveal>04 — Contato</p>
+      <h2 id="contato-titulo" data-reveal style="--d:80ms">Vamos lá?</h2>
+      <p class="lead" data-reveal style="--d:160ms">Se você tem uma vaga de estágio ou júnior, ou quer trocar uma ideia sobre algum projeto, me chame.</p>
+      <div class="actions" data-reveal style="--d:240ms">
         <a class="btn primary" href="https://www.linkedin.com/in/pedro-paulo-oliveira06/" target="_blank" rel="noopener">Falar no LinkedIn</a>
         <a class="btn" href="https://github.com/pedropaulosil" target="_blank" rel="noopener">Ver o GitHub</a>
         <button class="btn" id="copy-email" type="button" hidden></button>
@@ -161,6 +186,6 @@
     <div class="modal-body" id="modal-body"></div>
     <button class="modal-close" id="modal-close" type="button" aria-label="Fechar">Fechar</button>
   </dialog>
-  <div id="live" class="sr-only" role="status" aria-live="polite"></div>
+  <div id="live" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
