@@ -1,0 +1,35 @@
+/* Dados do portfólio (fonte: currículo). Edite aqui para atualizar o site. */
+const GH='https://github.com/pedropaulosil',LI='https://www.linkedin.com/in/pedro-paulo-oliveira06/';
+const P=[
+{t:'HelpDesk',full:'HelpDesk — Sistema de Gerenciamento de Chamados',art:4,live:true,f:'Node.js · Fastify · React',k:['node','react','sql','jwt'],d:'Plataforma full-stack para abertura, acompanhamento e gerenciamento de chamados, com autenticação JWT e controle de acesso por níveis de usuário. O back-end usa Node.js com Fastify, API REST, arquitetura em camadas (Controller, Service e Repository) e PostgreSQL. O front-end usa React, Vite, React Query e React Router, com criação e edição de chamados, comentários, filtros, paginação, dashboard com indicadores e exportação em CSV. Tem testes automatizados e configuração para Docker. Projeto utilizado em situação real na SPPREV.',g:['Node.js','Fastify','PostgreSQL','React','Vite','JWT','Docker']},
+{t:'MAX SHOP',full:'MAX SHOP — System E-commerce',art:2,f:'Java 21 · Spring Boot · Next.js',k:['java','spring','react','sql','jwt'],d:'Plataforma completa de e-commerce, com área do cliente (catálogo, carrinho, avaliações e conta) e painel administrativo avançado (estoque, vendas, relatórios e auditoria). O front-end usa Next.js 15, React 19, TypeScript e Tailwind CSS. A API em Java 21 com Spring Boot 3 gerencia regras de negócio complexas e autenticação via JWT com controle de acesso por perfis, usando H2 em desenvolvimento e PostgreSQL em produção.',g:['Java 21','Spring Boot 3','Next.js 15','React 19','TypeScript','Tailwind CSS','PostgreSQL']},
+{t:'RotinApp',full:'RotinApp — Organizador de tarefas com IA',art:1,f:'React · Spring Boot · JWT',k:['java','spring','react','jwt'],d:'Aplicativo que usa IA em texto e áudio para implementar tarefas do dia a dia: criar, editar, definir data, prioridade e horário, organizar em tópicos úteis e registrar o que já foi realizado. Front-end em React e Vite, back-end em Java Spring Boot com Maven, autenticação JWT, API REST e banco H2.',g:['React','Vite','Java','Spring Boot','Maven','JWT','H2']},
+{t:'Fornecedores',full:'Sistema de Gerenciamento de Fornecedores',art:5,f:'Java · JDBC · MySQL',k:['java','sql'],d:'Aplicação web para cadastro, consulta, visualização, alteração, ativação e inativação de fornecedores. Usa Java, JDBC e MySQL para persistência, com interface em HTML, CSS e JavaScript. Foi estruturada com os padrões MVC, DAO, Facade e Strategy, com validações de regras de negócio, controle de transações e registro de logs das operações.',g:['Java','JDBC','MySQL','MVC','DAO','Facade','Strategy']},
+{t:'Estoque de roupas',full:'Sistema de Estoque para loja de roupas',art:3,f:'Spring Boot 4 · JPA · SQL',k:['java','spring','sql'],d:'Sistema de estoque para uma loja de roupas, com API REST em Java 25, JPA, Spring Boot 4.0.0 e Maven, integrada a um banco de dados SQL. O front-end usa HTML, CSS e JavaScript.',g:['Java 25','Spring Boot 4','JPA','Maven','SQL','HTML','CSS','JavaScript']},
+{t:'Controle de Gastos',full:'Controle de Gastos Residenciais',art:6,f:'C# .NET 8 · React',k:['csharp','react','sql'],d:'Sistema full-stack para gestão financeira doméstica: cadastro de pessoas, controle de receitas e despesas e cálculo de saldos individuais e gerais. O back-end é uma Web API em C# com .NET 8 (ASP.NET Core), Entity Framework Core e SQLite. O front-end usa React, TypeScript e Vite, consumindo a API por DTOs. Tem regras como deleção em cascata e validação de idade.',g:['C#','.NET 8','Entity Framework Core','SQLite','React','TypeScript','Vite']}];
+
+const TECH={
+java:{l:'Java',m:['java'],a:'Java é a linguagem do meu back-end, dos cursos da Oracle e do SENAI aos projetos. Uso em:'},
+spring:{l:'Spring Boot',m:['spring'],a:'Spring Boot com JPA e Maven é a base das minhas APIs REST. Uso em:'},
+node:{l:'Node.js',m:['node','fastify'],a:'Node.js com Fastify é o back-end do HelpDesk, organizado em Controller, Service e Repository:'},
+react:{l:'React',m:['react','next','front'],a:'React (e Next.js) para as interfaces que conversam com a API:'},
+csharp:{l:'C# .NET',m:['c#','csharp','.net','dotnet'],a:'C# com .NET 8 e Entity Framework Core no back-end do Controle de Gastos:'},
+sql:{l:'SQL',m:['sql','banco','postgres','mysql','sqlite','dados'],a:'Já modelei dados em PostgreSQL, MySQL e SQLite. Uso em:'},
+jwt:{l:'JWT',m:['jwt','autentic','seguranc','login'],a:'Autenticação JWT com controle de acesso por perfis em:'},
+git:{l:'Git',m:['git','versionamento'],a:`Versiono tudo com Git e GitHub e publico os projetos para outras pessoas usarem: <a href="${GH}" target="_blank" rel="noopener">github.com/pedropaulosil</a>`}};
+
+const FAQ=[
+{q:'Quais tecnologias você usa?',k:['tecnolog','stack','linguagem'],a:'Back-end com Java, Spring Boot e JPA, além de Node.js (Fastify) e C# (.NET 8). Interfaces com React, Next.js e TypeScript. Bancos: PostgreSQL, MySQL e SQLite. Clique nas tecnologias do diagrama para ver onde cada uma aparece.'},
+{q:'Você já trabalhou em algo real?',k:['real','estagio','spprev','sp-prev','experienc','trabalh'],a:'Sim. Sou estagiário de Transformação Digital na SP-PREV: documento e automatizo pequenos processos e mantenho o sistema de controle de projetos. O HelpDesk que desenvolvi é usado lá.<div class="lks"><button class="lk" data-p="0">Ver o HelpDesk</button></div>'},
+{q:'Qual projeto você destacaria?',k:['projeto','destaq','melhor','portfolio'],a:'O HelpDesk, por ter sido usado em situação real: API em Node.js e Fastify, front em React, JWT, testes automatizados e Docker. Para um e-commerce completo, o MAX SHOP.<div class="lks"><button class="lk" data-p="0">HelpDesk</button><button class="lk" data-p="1">MAX SHOP</button></div>'},
+{q:'Qual é a sua formação?',k:['formac','faculdade','fatec','estuda','curso','semestre'],a:'Cursando Análise e Desenvolvimento de Sistemas na FATEC Mogi das Cruzes (2025 a 2028, 4º semestre). Também fiz Java Foundations (Oracle) e Java Fundamentals (SENAI), 80 horas cada.'},
+{q:'Você fala inglês?',k:['ingles','english','idioma','cna'],a:'Sim, estou no nível avançado (Master 2) no CNA. Uso no dia a dia para ler documentação e código.'},
+{q:'Como posso falar com você?',k:['contato','falar','email','linkedin','vaga','contrat','telefone'],a:`Estou disponível para estágio e vaga júnior. Escreva pelo <a href="${LI}" target="_blank" rel="noopener">LinkedIn</a> ou por <a href="mailto:pedropaulosilvaoliveira2006@gmail.com">e-mail</a>.`}];
+const FALL=`Essa eu ainda não tenho respondida por aqui. Escolha uma das perguntas abaixo ou fale comigo pelo <a href="${LI}" target="_blank" rel="noopener">LinkedIn</a>.`;
+
+const ROWS=['TYPESCRIPTMNBVCXZ','KJPOSTGRESQLASDFG','LQFASTIFYMNBVCXZL','ZJSPRINGBOOTLKQWE'];
+const WORDS=[
+{w:'TYPESCRIPT',r:0,c:0,i:'TypeScript no front-end do MAX SHOP (Next.js) e do Controle de Gastos (React).'},
+{w:'POSTGRESQL',r:1,c:2,i:'PostgreSQL no HelpDesk e no MAX SHOP em produção.'},
+{w:'FASTIFY',r:2,c:2,i:'Fastify é o framework Node.js da API do HelpDesk.'},
+{w:'SPRINGBOOT',r:3,c:2,i:'Spring Boot é a base das APIs do MAX SHOP, RotinApp e Estoque.'}];

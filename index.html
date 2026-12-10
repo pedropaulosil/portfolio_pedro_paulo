@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedro Paulo — Desenvolvedor back-end</title>
+<meta name="description" content="Pedro Paulo, estudante de ADS na FATEC Mogi das Cruzes e desenvolvedor back-end. Projetos em Java, Spring Boot, React e Node.js.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif&family=DM+Mono:wght@400;500&family=Pixelify+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js");try{if(localStorage.theme==="night")document.documentElement.dataset.theme="night"}catch(e){}</script>
+</head>
+<body>
+<div id="bar"></div>
+<nav id="nav"><div class="in">
+  <a class="logo" href="#topo">Pedro Paulo</a>
+  <div class="nl">
+    <div class="grp"><b>Ir para</b><a href="#plataforma">Sobre</a><a href="#trajetoria">Trajetória</a><a href="#projetos">Portfólio</a><a href="#stack">Stack</a><a href="#contato">Contato</a></div>
+    <a class="pill" href="https://github.com/pedropaulosil" target="_blank" rel="noopener">GitHub</a>
+    <a class="pill" href="https://www.linkedin.com/in/pedro-paulo-oliveira06/" target="_blank" rel="noopener">LinkedIn</a>
+    <button class="tg" id="tg" aria-label="Alternar entre dia e noite" aria-pressed="false" title="Anoitecer">☾</button>
+    <a class="white" href="#contato">Falar comigo</a>
+    <button class="mb" id="mb" aria-label="Abrir menu" aria-expanded="false" aria-controls="mnav">☰</button>
+  </div>
+</div>
+<div class="mnav" id="mnav"><a href="#plataforma">Sobre</a><a href="#trajetoria">Trajetória</a><a href="#projetos">Portfólio</a><a href="#stack">Stack</a><a href="#contato">Contato</a></div></nav>
+
+<header class="hero" id="topo">
+  <canvas id="c-hero" aria-hidden="true"></canvas>
+  <div class="txt">
+    <div class="badge"><i></i>Disponível para estágio e júnior.</div>
+    <h1>Pedro Paulo desenvolve sistemas back-end do banco à API</h1>
+    <p>Desenvolvedor back-end e estudante de Análise e Desenvolvimento de Sistemas na FATEC Mogi das Cruzes. Java, Spring Boot, React e Node.js em projetos reais.</p>
+    <div class="btns"><a class="white" href="#projetos">Ver projetos</a><a class="glass" href="#plataforma">Saiba mais</a></div>
+  </div>
+  <div class="tasks">
+    <button class="tk" data-p="0"><i></i>Em produção <b>HelpDesk · SPPREV</b></button>
+    <button class="tk" data-p="1"><i></i>Projeto <b>MAX SHOP E-commerce</b></button>
+    <button class="tk" data-p="2"><i></i>Projeto <b>RotinApp com IA</b></button>
+  </div>
+</header>
+
+<section class="plat" id="plataforma"><div class="w">
+  <p class="kk">01 — Sobre</p>
+  <h2 class="big">Pedro Paulo é um desenvolvedor back-end<br><em>que entende o fluxo inteiro do sistema</em></h2>
+  <div class="frame">
+    <div class="map">
+      <div class="sel"><u>PP</u>Clique em uma tecnologia</div>
+      <svg viewBox="0 0 600 470" preserveAspectRatio="xMidYMid meet" aria-label="Diagrama das tecnologias ao redor de Pedro Paulo" id="dg"></svg>
+      <div class="repo">pedropaulosil/portfolio_pedro_paulo</div>
+    </div>
+    <div class="chat"><div class="tabs"><b>Pergunte ao portfólio</b><span>respostas escritas por mim</span></div>
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <div class="qs" id="qs"></div>
+      <form class="inp" id="qf" autocomplete="off"><input id="qi" type="text" placeholder="Pergunte sobre meus projetos…" aria-label="Pergunte sobre meus projetos"><button type="submit" aria-label="Enviar">↑</button></form></div>
+  </div>
+  <div class="cols">
+    <p><b>APIs REST — </b>Back-ends com Java, Spring Boot e JPA, com autenticação JWT e bancos MySQL e PostgreSQL.</p>
+    <p><b>Aplicações web — </b>Interfaces em React, Next.js ou JavaScript puro conversando com a API, do cadastro ao dashboard.</p>
+    <p><b>Do código ao ar — </b>Versionamento com Git e GitHub e publicação do projeto para que outras pessoas possam usar.</p>
+  </div>
+  <div class="prf">
+    <div><small>Nome</small>Pedro Paulo Silva de Oliveira</div>
+    <div><small>Cargo</small>Desenvolvedor back-end em formação</div>
+    <div><small>Formação</small>ADS, FATEC Mogi das Cruzes</div>
+    <div><small>Local</small>Mogi das Cruzes, SP</div>
+    <div><small>GitHub</small><a href="https://github.com/pedropaulosil" target="_blank" rel="noopener">github.com/pedropaulosil</a></div>
+  </div>
+  <div class="work"><div><h3>Quer conversar sobre uma vaga ou projeto?</h3><p>Disponível para estágio e júnior.</p></div><a class="dark" href="#contato">Entre em contato &rarr;</a></div>
+</div></section>
+
+<section class="traj" id="trajetoria"><div class="w trg">
+  <div>
+    <p class="kk">02 — Trajetória</p>
+    <h2 class="big l">Minha trajetória até aqui</h2>
+    <div class="stats"><div><b>4º</b>semestre de ADS</div><div><b>6</b>projetos em destaque</div></div>
+  </div>
+  <ol class="tl">
+    <li><span>2025 a 2028 (previsto)</span><h3>Análise e Desenvolvimento de Sistemas</h3><p>FATEC Mogi das Cruzes, Centro Paula Souza. Já concluí algoritmos e lógica de programação, estrutura de dados, engenharia de software I e II, arquitetura de computadores, interação humano-computador, cálculo I e matemática discreta.</p></li>
+    <li><span>Atual</span><h3>Estagiário em Transformação Digital</h3><p>SP-PREV (São Paulo Previdência). Crio documentações e sistemas para automatizar pequenos processos, implemento soluções e faço a manutenção do sistema de controle de projetos.</p></li>
+    <li><span>Em andamento</span><h3>Inglês avançado</h3><p>CNA, nível Master 2. Uso no dia a dia para ler documentação e código.</p></li>
+    <li><span>Cursos de Java e web</span><h3>Java Foundations e Java Fundamentals</h3><p>Oracle (80 horas) e SENAI (80 horas), com atividades publicadas no GitHub. Também HTML, JavaScript e CSS (SENAI, 60 horas) e lógica de programação (SENAI, 14 horas).</p></li>
+    <li><span>Certificações</span><h3>Nuvem, redes e segurança</h3><p>Fundamentos de Arquitetura AWS, Fundamentos de Rede (Senac/Cisco), Introdução a Cibersegurança e Laboratório de Hardware (Cisco) e Excel Avançado (Santander Academy).</p></li>
+  </ol>
+</div></section>
+
+<section class="chap" id="projetos"><div class="w">
+  <p class="kk">03 — Portfólio</p>
+  <h2>Confira alguns projetos</h2>
+  <p class="sub">Clique em um projeto para ver os detalhes.</p>
+  <a class="dark" href="https://github.com/pedropaulosil" target="_blank" rel="noopener">Ver código no GitHub</a>
+  <noscript><p class="ns">Ative o JavaScript para ver os projetos, ou acesse <a href="https://github.com/pedropaulosil">github.com/pedropaulosil</a>.</p></noscript>
+  <div class="flt" id="flt" role="group" aria-label="Filtrar projetos por tecnologia"></div><p class="fc" id="fcnt" aria-live="polite"></p>
+  <div class="books" id="books"></div>
+</div></section>
+
+<section class="blue" id="stack">
+  <canvas class="edge" id="c-edge" aria-hidden="true"></canvas>
+  <canvas class="dec" id="c-dl" style="left:0;top:90px" aria-hidden="true"></canvas>
+  <canvas class="dec" id="c-dr" style="right:0;top:70px" aria-hidden="true"></canvas>
+  <div class="w" style="position:relative">
+    <h2>Todas as tecnologias<br><span>que um back-end precisa</span></h2>
+    <p class="lead">Linguagens, frameworks e bancos que usei nos projetos acima, do back-end ao front-end.</p>
+    <div class="bt" role="tablist" aria-label="Grupos de tecnologia" id="bt">
+      <button role="tab" aria-selected="true">Java e Spring Boot para criar APIs robustas.</button>
+      <button role="tab" aria-selected="false">React, Next.js e TypeScript para as interfaces.</button>
+      <button role="tab" aria-selected="false">Node.js, C# e bancos SQL para persistir os dados.</button>
+    </div>
+    <div class="bez"><div class="pn" style="position:relative"><div class="lst" id="lst"></div>
+      <div class="dp" id="dp"></div></div></div>
+  </div>
+</section>
+
+<section class="game w" aria-labelledby="gt"><p class="kk" id="gt">Caça-palavras</p>
+  <div class="grid" id="grid" role="group" aria-label="Caça-palavras com tecnologias. Arraste sobre as letras de uma linha, ou use os botões da lista para revelar."></div>
+  <div class="gbar"><ul class="wl" id="wl"></ul><span id="gcnt">0/4</span><button class="gb" id="ghint">Dica</button><button class="gb" id="grst">Reiniciar</button></div>
+  <p class="gcap" id="gcap" aria-live="polite"></p></section>
+
+<footer id="contato">
+  <div class="fg">
+    <div>
+      <p class="kk">04 — Contato</p>
+      <h2>Procuro vaga de estágiario ou júnior<br><em>em desenvolvimento back-end</em></h2>
+      <div class="fn"><span>Ir para</span><a href="#plataforma">Sobre</a><a href="#trajetoria">Trajetória</a><a href="#projetos">Portfólio</a><a href="#stack">Stack</a></div>
+      <div class="fl"><div><a href="#topo">Início</a><br><a href="#plataforma">Sobre</a><br><a href="#trajetoria">Trajetória</a><br><a href="#projetos">Portfólio</a><br><a href="#contato">Contato</a></div><div><a href="https://github.com/pedropaulosil" target="_blank" rel="noopener">GitHub</a><br><a href="https://www.linkedin.com/in/pedro-paulo-oliveira06/" target="_blank" rel="noopener">LinkedIn</a><br><a href="mailto:pedropaulosilvaoliveira2006@gmail.com">E-mail</a><br><button class="cp" id="cp">Copiar e-mail</button></div></div>
+      <div class="scs"><a class="sc" href="https://github.com/pedropaulosil" target="_blank" rel="noopener" aria-label="GitHub">gh</a><a class="sc" href="https://www.linkedin.com/in/pedro-paulo-oliveira06/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a><a class="sc" href="mailto:pedropaulosilvaoliveira2006@gmail.com" aria-label="E-mail">@</a></div>
+      <div class="sm">Mogi das Cruzes, SP<br>© 2026 Pedro Paulo</div>
+    </div>
+    <div class="cd"><canvas id="c-sun" aria-hidden="true"></canvas>
+      <a class="white" href="https://www.linkedin.com/in/pedro-paulo-oliveira06/" target="_blank" rel="noopener">Falar no LinkedIn</a></div></div>
+  </div>
+  <canvas class="gr" id="c-gr" aria-hidden="true"></canvas><p>Feito com ♥ por Pedro Paulo</p>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <button class="x" id="dx" aria-label="Fechar">Fechar</button>
+  <div class="bkd" aria-hidden="true">
+    <span class="bkl">Portfólio</span>
+    <span class="bkn" id="dnum">I</span>
+    <div><span class="bkt" id="dst">Projeto</span><span class="bks">Pedro Paulo<br>Silva de Oliveira</span></div>
+  </div>
+  <div class="bkp">
+    <small id="ds"></small><h3 id="dt"></h3><p id="dd"></p><div class="chips" id="dg2"></div>
+    <div class="dn"><a class="dark" href="https://github.com/pedropaulosil" target="_blank" rel="noopener">Ver no GitHub</a><div><button id="dp0" aria-label="Projeto anterior">←</button><button id="dp1" aria-label="Próximo projeto">→</button></div></div>
+  </div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="art.js"></script>
+<script src="data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
