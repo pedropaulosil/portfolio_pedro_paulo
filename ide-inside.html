@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>IDE — Dentro do Laptop</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --paper: #f5f5f1;
+      --ink: #1f1f1d;
+      --grey: #8c8c87;
+      --line: #e3e3dc;
+      --sky: #2b8fee;
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: Inter, system-ui, sans-serif;
+      --mono: "DM Mono", ui-monospace, monospace;
+      --pix: "Pixelify Sans", var(--mono);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font: 400 14px/1.5 var(--sans);
+      color: var(--ink);
+      background: var(--paper);
+      overflow: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    canvas { display: block; width: 100%; image-rendering: pixelated; }
+    .ide-root {
+      position: fixed;
+      inset: 0;
+      background: var(--paper);
+      overflow: auto;
+    }
+    .ide-header {
+      position: sticky;
+      top: 0;
+      background: var(--sky);
+      color: #fff;
+      padding: 8px 12px;
+      font: 600 13px var(--sans);
+      letter-spacing: .02em;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ide-header .logo {
+      font: 400 14px var(--serif);
+      color: #fff;
+    }
+    .ide-toolbar {
+      position: sticky;
+      top: 44px;
+      background: var(--paper);
+      padding: 6px 10px;
+      display: flex;
+      gap: 4px;
+      z-index: 40;
+      overflow-x: auto;
+    }
+    .ide-btn {
+      all: unset;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      cursor: pointer;
+      color: var(--ink);
+      background: #fff;
+      margin-right: 2px;
+      white-space: nowrap;
+    }
+    .ide-btn:hover { background: var(--sky); color: #fff; }
+    .ide-editor {
+      padding: 12px;
+      max-width: 100%;
+      font: 400 13px/1.6 var(--mono);
+      color: var(--ink);
+      background: #e8e8e6;
+      min-height: 200px;
+      overflow: auto;
+      white-space: pre-wrap;
+    }
+    .ide-panel {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--sky);
+      color: #fff;
+      padding: 8px 12px;
+      font: 11px var(--sans);
+      letter-spacing: .04em;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ide-panel .cwd { flex: 1; }
+    .ide-panel .status { opacity: .9; }
+    .ide-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #111;
+      overflow: hidden;
+    }
+    .ide-viewport::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVQYV2NgAAIAAAoAAagJkVjAAAAAElFTkSuQmCC") repeat;
+      opacity: .3;
+    }
+    .ide-minimap {
+      position: fixed;
+      right: 10px;
+      top: 100px;
+      width: 150px;
+      height: 90px;
+      background: #e8e8e6;
+      border: 1px solid var(--line);
+      padding: 4px;
+      font: 10px var(--mono);
+      color: var(--ink);
+      overflow: auto;
+      line-height: 1.4;
+    }
+    .ide-minimap pre { margin: 0; padding: 0; }
+  </style>
+</head>
+<body>
+  <div class="ide-root">
+    <div class="ide-header">
+      <span class="logo">IDE</span>
+      <span>portfolio_pc</span>
+    </div>
+    <div class="ide-toolbar">
+      <button class="ide-btn" title="Novo Arquivo">✚</button>
+      <button class="ide-btn" title="Salvar">💾</button>
+      <button class="ide-btn" title="Commit">📦</button>
+      <button class="ide-btn" title="Push">↑</button>
+      <button class="ide-btn" title="Git Log">📜</button>
+    </div>
+    <div class="ide-editor" id="ide-editor">
+      // IDE dentro do laptop - modo artistic
+      // =============================
+      // Pedro Paulo - Desenvolvedor Back-end
+      // FATEC Mogi das Cruzes - 4º Semestre
+      // =============================
+      //
+      // Arquivos recentes:
+      // - style.css (escala 40% - aprovado)
+      // - art.js (cenas pixel-art)
+      // - data.js (projetos: HelpDesk, MAX SHOP, RotinApp)
+      // - index.html (hero de 3 linhas)
+      //
+      // Comando: git status
+      // Resultado: working tree limpo exceto style.css
+      //
+      // Modo: artistic @ 40% scale
+      // Preview: http://localhost:5500
+      //
+      // Próximo commit: wip - ideias criativas
+    </div>
+    <div class="ide-minimap">
+      <pre>
+// IDE Inside Laptop
+=====================
+style.css ......●●●●●●●●●●  (40% scale)
+index.html ......●●●●●●●●●● (hero 3 linhas)
+art.js ..........●●●●●●●●●● (canvas steam)
+data.js .........●●●●●●●●●● (6 projetos)
+=====================
+preview: http://localhost:5500
+git branch: BackLog
+last commit: a0a0411
+</pre>
+    </div>
+  </div>
+  <div class="ide-panel">
+    <span class="cwd">~/portfolio_pedro_paulo_1.1</span>
+    <span class="status">artistic-mode · scale:40% · git:BackLog</span>
+  </div>
+
+  <script>
+    // Simples interatividade IDE
+    const editor = document.getElementById('ide-editor');
+    const btns = document.querySelectorAll('.ide-btn');
+    btns.forEach(b => {
+      b.addEventListener('click', () => {
+        const a = b.textContent;
+        if (a === '✚') editor.value += '\n// novo arquivo\n';
+        if (a === '💾') editor.value += '\n// salvo\n';
+        if (a === '📦') editor.value += '\n// git add .\n// git commit -m "wip"\n';
+        if (a === '↑') editor.value += '\n// git push origin Backlog:BackLog\n';
+        if (a === '📜') editor.value += '\n// git log --oneline -5\n';
+      });
+    });
+    // Focar editor ao carregar
+    editor.focus();
+  </script>
+</body>
+</html>
