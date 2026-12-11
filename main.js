@@ -16,8 +16,22 @@ addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(()=>{tick=0;o
 function menu(o){nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'✕':'☰';onScroll()}
 mb.onclick=()=>menu(!nav.classList.contains('open'));
 $$('#mnav a').forEach(a=>a.onclick=()=>menu(false));
-const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+/* marcador deslizante do menu: segue o mouse, o teclado e a seção ativa */
+let navInd=null;
+{const box=$('.grp');
+ if(box&&links.length){const sp=document.createElement('span');sp.className='nvi';sp.setAttribute('aria-hidden','true');box.prepend(sp);
+  const as=$$('a',box);let active=as.find(a=>a.classList.contains('on'))||null,hov=null;
+  const move=a=>{if(!a)return;const b=box.getBoundingClientRect(),r=a.getBoundingClientRect();sp.style.width=Math.max(0,r.width-6)+'px';sp.style.transform=`translateX(${(r.left-b.left+3).toFixed(1)}px)`};
+  const show=a=>{if(!a){sp.style.opacity='0';return}move(a);sp.style.opacity='1'};
+  as.forEach(a=>{a.addEventListener('pointerenter',()=>{hov=a;show(a)});a.addEventListener('focus',()=>{hov=a;show(a)});a.addEventListener('blur',()=>{hov=null;show(active)})});
+  box.addEventListener('pointerleave',()=>{hov=null;show(active)});
+  addEventListener('resize',()=>show(hov||active));
+  navInd={sync(){active=as.find(a=>a.classList.contains('on'))||null;show(hov||active)}};
+ }}
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id));if(navInd)navInd.sync()}}),{rootMargin:'-45% 0px -50% 0px'});
 ['plataforma','trajetoria','projetos','stack','contato'].forEach(id=>spy.observe(document.getElementById(id)));
+if(navInd)navInd.sync();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>navInd&&navInd.sync());
 onScroll();
 
 /* aparecer ao rolar */
@@ -26,11 +40,11 @@ $$('.frame,.cols,.prf,.work,.stats,.tl li,.flt,.cd,.game,.bez').forEach(rv);
 $$('.tl li').forEach((el,i)=>el.style.transitionDelay=(i*70)+'ms');
 
 /* parallax do céu */
-if(!reduce&&matchMedia('(pointer:fine)').matches){const hc=$('#c-hero');$('.hero').addEventListener('pointermove',e=>{hc.style.transform=`translate3d(${(e.clientX/innerWidth-.5)*-14}px,${(e.clientY/innerHeight-.5)*-8}px,0) scale(1.05)`})}
+if(!reduce&&matchMedia('(pointer:fine)').matches){const hc=$('#c-hero'),hs=$('#c-steam');$('.hero').addEventListener('pointermove',e=>{const t=`translate3d(${(e.clientX/innerWidth-.5)*-14}px,${(e.clientY/innerHeight-.5)*-8}px,0) scale(1.05)`;hc.style.transform=t;if(hs)hs.style.transform=t})}
 
 /* janela de detalhes do projeto */
 const DL=$('#dlg');let cur=0;
-function openP(i){const was=DL.open;cur=(i+P.length)%P.length;const p=P[cur];$('#ds').textContent='Projeto '+RM[cur];$('#dt').textContent=p.full;$('#dd').textContent=p.d;$('#dg2').innerHTML=p.g.map(x=>`<span>${x}</span>`).join('');const n=$('#dnum'),s=$('#dst');if(n)n.textContent=RM[cur];if(s){s.textContent=p.live?'Em produção':'Projeto de portfólio';s.classList.toggle('live',!!p.live)}if(!was)DL.showModal();else if(!reduce){const b=$('.bkp');b.classList.remove('turn');void b.offsetWidth;b.classList.add('turn')}}
+function openP(i){const was=DL.open;cur=(i+P.length)%P.length;const p=P[cur];$('#ds').textContent='Projeto '+RM[cur];$('#dt').textContent=p.full;$('#dd').textContent=p.d;$('#dg2').innerHTML=p.g.map(x=>`<span>${x}</span>`).join('');const n=$('#dnum'),s=$('#dst'),cvL=$('#c-dlg');if(n)n.textContent=RM[cur];if(s){s.textContent=p.live?'Em produção':'Projeto de portfólio';s.classList.toggle('live',!!p.live)}if(cvL){mini('c-dlg',p.art,2);cvL.setAttribute('aria-label','Ilustração do projeto '+p.t)}if(!was)DL.showModal();else if(!reduce){const b=$('.bkp');b.classList.remove('turn');void b.offsetWidth;b.classList.add('turn')}}
 $('#dx').onclick=()=>DL.close();$('#dp0').onclick=()=>openP(cur-1);$('#dp1').onclick=()=>openP(cur+1);
 DL.addEventListener('click',e=>{if(e.target===DL)DL.close()});
 DL.addEventListener('close',()=>{const b=$('.bkp');if(b)b.classList.remove('turn')});
