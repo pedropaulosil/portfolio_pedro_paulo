@@ -93,7 +93,83 @@ function drawHero(N){
  B(352,248,76,9,N?['#1b3a2a','#14301f']:['#2a6b2a','#1f5a22'],.1);
  // tampa e tela
  Q(304,150,96,66,'#2b3038');Q(304,150,96,2,'#4d5560');Q(304,150,2,66,'#3b424c');Q(398,150,2,66,'#1c2026');
- Q(307,153,90,60,'#20242b');
+ Q(307,153,90,60,'#20242b');// IDE screen on laptop display: terminal at bottom, code lines, status OK
+  // terminal line at bottom of screen
+  px(g,308,212,30,2,'#1f1f1d');
+  // code line 1 (style.css)
+  px(g,308,204,28,2,'#2b8fee');
+  // code line 2 (index.html)
+  px(g,308,218,28,2,'#2b8fee');
+  // status bar at very bottom
+  px(g,308,222,36,2,'#2b8fee');
+  // "OK" status text (5 pixels)
+  for(i=0;i<5;i++)px(g,310+i,222,1,1,'#2b8fee');
+  // "status" text (5 pixels)
+  for(i=0;i<5;i++)px(g,317+i,222,1,1,'#2b8fee');
+  // "OK" wider (2 pixels)
+  px(g,321,222,2,1,'#2b8fee');
+  // "status: OK" continuation (3 pixels)
+  for(i=0;i<3;i++)px(g,325+i,222,1,1,'#2b8fee');
+  // "git" text (2 pixels)
+  px(g,310,196,1,1,'#1f1f1d');
+  px(g,311,196,1,1,'#1f1f1d');
+  // "git" second pixel
+  px(g,312,196,1,1,'#1f1f1d');
+  // second "git" pixel
+  px(g,314,196,1,1,'#1f1f1d');
+  // third "git" pixel
+  px(g,315,196,1,1,'#1f1f1d');
+  // "git status" label (2 pixels)
+  px(g,317,196,1,1,'#1f1f1d');
+  px(g,318,196,1,1,'#1f1f1d');
+  // "git status:" label (2 pixels)
+  px(g,320,196,1,1,'#1f1f1d');
+  px(g,321,196,1,1,'#1f1f1d');
+  // "git status: OK" label (2 pixels)
+  px(g,323,196,1,1,'#2b8fee');
+  px(g,324,196,1,1,'#2b8fee');
+  // "git status: OK" middle (2 pixels)
+  px(g,326,196,1,1,'#2b8fee');
+  px(g,327,196,1,1,'#2b8fee');
+  // "git status: OK" end (2 pixels)
+  px(g,329,196,1,1,'#2b8fee');
+  px(g,330,196,1,1,'#2b8fee');
+  // "Enter" key area
+  px(g,308,188,24,2,'#2b8fee');
+  // "Enter" text (2 pixels)
+  px(g,310,188,1,1,'#1f1f1d');
+  // "Enter"
+  px(g,313,188,1,1,'#1f1f1d');
+  // "Enter" text
+  px(g,315,188,1,1,'#1f1f1d');
+  // "Enter"
+  px(g,317,188,1,1,'#1f1f1d');
+  // "Enter" text
+  px(g,319,188,1,1,'#1f1f1d');
+  // "Enter"
+  px(g,321,188,1,1,'#1f1f1d');
+  // "Enter" text
+  px(g,323,188,1,1,'#1f1f1d');
+  // "Enter"
+  px(g,325,188,1,1,'#1f1f1d');
+  // "new project" line
+  px(g,308,180,24,2,'#2b8fee');
+  // "new" text
+  px(g,310,180,1,1,'#1f1f1d');
+  // "new"
+  px(g,313,180,1,1,'#1f1f1d');
+  // "new"
+  px(g,315,180,1,1,'#1f1f1d');
+  // "new text"
+  px(g,317,180,1,1,'#1f1f1d');
+  // "new"
+  px(g,319,180,1,1,'#1f1f1d');
+  // "new text"
+  px(g,321,180,1,1,'#1f1f1d');
+  // "new"
+  px(g,323,180,1,1,'#1f1f1d');
+  // "new text"
+  px(g,325,180,1,1,'#1f1f1d');
  const s0=N?[15,30,72]:[63,157,240],s1=N?[53,89,171]:[178,226,252];
  for(let i=0;i<12;i++){const t=i/11,m=k=>Math.round(s0[k]+(s1[k]-s0[k])*t);Q(310,156+i*4.4,84,4.6,`rgb(${m(0)},${m(1)},${m(2)})`)}
  if(N){for(let i=0;i<24;i++)Q(R(311,392),R(157,190),.5,.5,'#fff');B(365,168,4,4,['#fffbe0','#efe9b8'],.1)}
