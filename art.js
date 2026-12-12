@@ -12,7 +12,6 @@ function setPal(n){[CL,GR,DG]=PAL[n?1:0]}
 function cloud(g,x,y,rx,ry,r){blob(g,x,y,rx,ry,CL,r);blob(g,x-rx*.5,y+ry*.2,rx*.55,ry*.7,CL,r);blob(g,x+rx*.55,y+ry*.15,rx*.5,ry*.65,CL,r)}
 
 /* ===== hero (render 2x: 960x540) ===== */
-let SRAF=0;
 function drawHero(N){
  const S=2,W=480,H=270,CW=W*S,CH=H*S,g=cv('c-hero',CW,CH),r=RN(7);
  const R=(a,b)=>a+r()*(b-a),cl=(v,a,b)=>v<a?a:v>b?b:v;
@@ -291,25 +290,104 @@ function drawDeco(){let g=cv('c-edge',240,14),r=RN(5);for(let x=0;x<240;x++){con
 /* ===== vapor animado da caneca (camada própria) ===== */
 function steamLoop(){
  const c=document.getElementById('c-steam');if(!c)return;
- const W=960,H=540;c.width=W;c.height=H;const g=c.getContext('2d'),pr=RN(44),parts=[];
- for(let i=0;i<34;i++)parts.push({x:264+pr()*18,o:pr(),v:.00022+pr()*.00022,a:1+pr()*2.6,p:pr()*6.28,s:pr()>.6?2:1});
- const puff=(x,y,al,sz,tint)=>{ // pequena baforada em blocos, estilo pixel art
-  g.globalAlpha=al;g.fillStyle=tint;g.fillRect((x*2)|0,(y*2)|0,sz*2,sz*2);
-  g.globalAlpha=al*.55;g.fillRect(((x-.5)*2)|0,((y-.5)*2)|0,sz,sz);
-  g.globalAlpha=al*.4;g.fillRect(((x+sz*.5)*2)|0,((y+sz*.6)*2)|0,sz,sz)};
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){
-  for(let k=0;k<18;k++)puff(268+Math.sin(k*.9)*1.6,235-k*2,Math.max(.1,.55-k*.022),k%3?1:1.5,'#f6fbff');
-  g.globalAlpha=1;return}
- const paint=t=>{g.clearRect(0,0,W,H);
-  for(const p of parts){const u=(t*p.v+p.o)%1,y=238-u*40,x=p.x+Math.sin(u*5.5+p.p)*p.a*(.3+u*.95),
-   al=Math.sin(Math.min(1,u*1.08)*Math.PI)*.62,
-   sz=(u<.45?p.s:p.s+1);
-   puff(x,y,al,sz,u<.2?'#ffffff':u<.6?'#f4fbff':'#dfeeff');
-   if(p.s>1&&u<.55)puff(x+1.4,y+1.8,al*.45,1,'#ffffff')}
-  // liga o vapor à boca da caneca
-  g.globalAlpha=.32;g.fillStyle='#fff';g.fillRect(268*2,234*2,4,3);g.fillRect(273*2,233*2,3,3);
-  g.globalAlpha=1;SRAF=requestAnimationFrame(paint)};
- paint(performance.now());
+ const W=960,H=540;c.width=W;c.height=H;
+ const g=c.getContext('2d'),pr=RN(44),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const MX=271,MY=238.4,N=78,LIFE=reduce?6800:5000,parts=[]; // MX/MY: boca da caneca, em coordenadas 480x270
+ for(let i=0;i<N;i++){
+  const core=pr()<.4; // miolo mais opaco + bordas mais leves
+  parts.push({
+   o:i/N+(pr()-.5)*.35/N,              // mesma vida para todos + fases em leque: emissão constante
+   rise:47+pr()*5,                     // altura parecida: o fio não se parte
+   off:(pr()-.5)*(core?4:7),           // afastamento do eixo do fio
+   size:(core?.58:.72)+pr()*.34,       // tamanho base
+   alpha:(core?.43:.28)+pr()*.16,      // opacidade base
+   core
+  });
+ }
+ const sm=t=>t*t*(3-2*t);
+ // mesma "brisa" para todas as baforadas: o fio ondula junto, sem quebrar
+ const wind=(u,w)=>(reduce?.6:1)*(-2.7*u*u+2.2*Math.sin(u*5.4+w)*u+.9*Math.sin(u*10.6-w*1.9+1.4)*u);
+ const tints=()=>document.documentElement.dataset.theme==='night'
+  ?['#f2f7ff','#dbe8ff','#b9cff5']
+  :['#f5fbff','#e6f4ff','#d2e8ff'];
+ // tufo de fumaça: bloco central + braços, alinhado à grade de pixels do hero (2x)
+ const puff=(x,y,sz,a,tint)=>{
+  const s=Math.max(2,Math.round(sz*2)),sx=Math.round(x*2),sy=Math.round(y*2),
+   h=Math.max(1,Math.round(s*.55)),m=Math.round((s-h)/2);
+  g.fillStyle=tint;
+  g.globalAlpha=a;g.fillRect(sx,sy,s,s);
+  g.globalAlpha=a*.55;
+  g.fillRect(sx-h,sy+m,h,h);g.fillRect(sx+s,sy+m,h,h);
+  g.fillRect(sx+m,sy-h,h,h);g.fillRect(sx+m,sy+s,h,h);
+ };
+ // uma névoa curta na boca da caneca: o vapor não "nasce do nada"
+ const mouth=(t,T)=>{
+  const pulse=.18+.05*Math.sin(t*.0017);
+  g.fillStyle=T[0];
+  for(let i=0;i<3;i++){
+   const x=MX-3+i*3,y=MY-.6+Math.sin(t*.0013+i*2)*.4;
+   g.globalAlpha=pulse*(i===1?1:.65);
+   g.fillRect(Math.round(x*2),Math.round(y*2),4,3);
+  }
+ };
+ const at=(p,u,w)=>[MX+p.off*(.3+.7*u)+wind(u,w),MY-u*p.rise];
+ g.clearRect(0,0,W,H);
+ const start=performance.now();
+ const paint=t=>{
+  g.clearRect(0,0,W,H);
+  const T=tints(),w=t*.0013;
+  for(const p of parts){
+   const u=((t-start)/LIFE+p.o)%1;
+   // entra e sai suavemente: a baforada nunca aparece/some de repente
+   const a=sm(Math.min(1,u/.04))*(1-sm(Math.max(0,(u-.48)/.52)))*p.alpha;
+   if(a<.008)continue;
+   const [x,y]=at(p,u,w);
+   puff(x,y,(1+u*1.1)*p.size,a,T[p.core?(u<.5?0:1):(u<.35?1:2)]);
+  }
+  mouth(t,T);
+  g.globalAlpha=1;requestAnimationFrame(paint);
+ };
+ requestAnimationFrame(paint);
 }
 
 const Art={theme(n){setPal(n);drawHero(n);drawDeco();setPal(0)}};Art.theme(0);steamLoop();
+
+/* ===== passarinhos no céu (camada própria) ===== */
+function birdsLoop(){
+ const c=document.getElementById('c-birds');if(!c)return;
+ const W=960,H=540;c.width=W;c.height=H;
+ const g=c.getContext('2d'),pr=RN(83),M=90,W0=480,span=W0+2*M;
+ // bandos: n = pássaros, y = altura, dir = sentido, speed = px de arte/s
+ const flocks=[
+  {n:5,y:56,dir:1,speed:17,size:5,ph:0},
+  {n:3,y:102,dir:-1,speed:12,size:3,ph:300},
+  {n:1,y:84,dir:1,speed:22,size:3,ph:520}
+ ];
+ const offs=[[0,0],[11,4],[11,-4],[22,8],[22,-8]],birds=[];
+ for(const f of flocks)for(let i=0;i<f.n;i++)birds.push({
+  f,sx:offs[i][0]+(pr()-.5)*2,sy:offs[i][1]+(pr()-.5)*2,
+  seed:pr()*6.283,flap:.019+pr()*.007,glide:.00035+pr()*.00025
+ });
+ const paint=t=>{
+  g.clearRect(0,0,W,H);
+  const night=document.documentElement.dataset.theme==='night';
+  g.fillStyle=night?'#b3cae8':'#26323d';g.globalAlpha=night?.7:.8;
+  const el=t*.001;
+  for(const b of birds){
+   const f=b.f;
+   let lx=(el*f.speed+f.ph)%span;            // posição do líder, com sobra fora da tela
+   lx=f.dir>0?lx-M:W0+M-lx;
+   const x=lx-f.dir*b.sx+Math.sin(el*1.3+b.seed*4)*.8,
+    y=f.y+Math.sin((lx+M)*.013+f.ph*.01+el*.22)*3.5+b.sy+Math.sin(el*1.7+b.seed*3)*1.1,
+    env=.35+.65*Math.max(0,Math.sin(t*b.glide+b.seed*2.3)), // alterna bater asas e planar
+    s=Math.sin(t*b.flap+b.seed)*env,bx=Math.round(x),by=Math.round(y),ar=f.size===5?2:1;
+   const put=(dx,dy)=>g.fillRect((bx+dx)*2,(by+dy)*2,2,2); // 1 px de arte (= 2 do canvas)
+   if(s>.25){put(-ar,-1);put(ar,-1);if(ar>1){put(-1,0);put(1,0);put(0,1)}else put(0,0)}
+   else if(s<-.25){if(ar>1){put(0,-1);put(-1,0);put(1,0)}else put(0,0);put(-ar,1);put(ar,1)}
+   else{put(-ar,0);put(-1,0);put(1,0);put(ar,0);put(0,1)}
+  }
+  g.globalAlpha=1;requestAnimationFrame(paint);
+ };
+ requestAnimationFrame(paint);
+}
+birdsLoop();

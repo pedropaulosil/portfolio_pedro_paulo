@@ -40,7 +40,7 @@ $$('.frame,.cols,.prf,.work,.stats,.tl li,.flt,.cd,.game,.bez').forEach(rv);
 $$('.tl li').forEach((el,i)=>el.style.transitionDelay=(i*70)+'ms');
 
 /* parallax do céu */
-if(!reduce&&matchMedia('(pointer:fine)').matches){const hc=$('#c-hero'),hs=$('#c-steam');$('.hero').addEventListener('pointermove',e=>{const t=`translate3d(${(e.clientX/innerWidth-.5)*-14}px,${(e.clientY/innerHeight-.5)*-8}px,0) scale(1.05)`;hc.style.transform=t;if(hs)hs.style.transform=t})}
+if(!reduce&&matchMedia('(pointer:fine)').matches){const hc=$('#c-hero'),hs=$('#c-steam'),hb=$('#c-birds');$('.hero').addEventListener('pointermove',e=>{const t=`translate3d(${(e.clientX/innerWidth-.5)*-14}px,${(e.clientY/innerHeight-.5)*-8}px,0) scale(1.05)`;hc.style.transform=t;if(hs)hs.style.transform=t;if(hb)hb.style.transform=t})}
 
 /* janela de detalhes do projeto */
 const DL=$('#dlg');let cur=0;
@@ -99,7 +99,7 @@ function build(){st=null;G.innerHTML=ROWS.map((t,r)=>`<div>${[...t].map((ch,c)=>
 const cells=(r,a,b)=>$$('span',G.children[r]).slice(Math.min(a,b),Math.max(a,b)+1);
 function upd(msg){$('#gcnt').textContent=found.size+'/'+WORDS.length;$$('#wl button').forEach(b=>b.classList.toggle('done',found.has(b.dataset.w)));$('#gcap').textContent=msg}
 function mark(w){if(found.has(w.w))return;found.add(w.w);const c=cells(w.r,w.c,w.c+w.w.length-1);c.forEach(x=>x.classList.add('f'));c[0].classList.add('fs');c[c.length-1].classList.add('fe');
- const all=found.size===WORDS.length;upd(w.i+(all?' Achou tudo! Agora é só me chamar para um estágio ou vaga júnior.':''));if(all)toast('Caça-palavras completo!')}
+ const all=found.size===WORDS.length;upd(w.i+(all?' Achou tudo? Parabéns!':''));if(all)toast('Caça-palavras completo!')}
 function paint(){$$('span.sel',G).forEach(x=>x.classList.remove('sel'));if(st)cells(st.r,st.a,st.b).forEach(x=>x.classList.add('sel'))}
 G.addEventListener('pointerdown',e=>{const s=e.target.closest('span');if(!s)return;st={r:+s.dataset.r,a:+s.dataset.c,b:+s.dataset.c};G.setPointerCapture(e.pointerId);paint()});
 /* a coluna é calculada pela posição do ponteiro: durante o pointer capture
