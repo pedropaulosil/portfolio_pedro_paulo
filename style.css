@@ -879,8 +879,13 @@ footer {
   border: 1px solid var(--line);
   box-shadow: 0 12px 30px -12px #0002;
 }
-.cd canvas {
+/* retrato do cartão de contato */
+.cd img {
+  display: block;
+  width: 100%;
+  height: auto;
   border-radius: 6px;
+  background: #465e46;
 }
 .cd .ov {
   position: absolute;

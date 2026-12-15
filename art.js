@@ -289,12 +289,6 @@ function drawDeco(){let g=cv('c-edge',240,14),r=RN(5);for(let x=0;x<240;x++){con
  const side=(id,flip)=>{const g=cv(id,50,120),r=RN(flip?9:4);for(let i=0;i<7;i++)blob(g,flip?44-r()*14:r()*14,r()*40|0,10+r()*8|0,8+r()*8|0,GR,r);for(let i=0;i<5;i++)blob(g,flip?44-r()*12:r()*12,50+r()*18|0,10,8,DG,r);cloud(g,flip?30:20,92,18,7,r);for(let i=0;i<4;i++)blob(g,flip?40:8,110+i*2,12,5,GR,r)};
  side('c-dl',0);side('c-dr',1)}
 
-/* ===== girassol ===== */
-(()=>{const W=65,H=90,g=cv('c-sun',W,H),r=RN(12);sky(g,W,H,[40,140,236],[130,200,245],8);cloud(g,48,22,14,7,r);cloud(g,10,32,8,4,r);
- const cx=28,cy=30;for(let y=-24;y<=24;y++)for(let x=-24;x<=24;x++){const d=Math.hypot(x,y),a=Math.atan2(y,x);if(d<9)px(g,cx+x,cy+y,1,1,r()>.5?'#4b2e12':'#6b4416');else if(d<12)px(g,cx+x,cy+y,1,1,r()>.5?'#e9a91e':'#c98a14');else if(d<14+Math.abs(Math.sin(a*6))*8)px(g,cx+x,cy+y,1,1,['#f7d23a','#f4bd22','#fbe45c'][r()*3|0])}
- blob(g,40,36,3,2,['#f6d94a','#2b2b2b'],r);px(g,38,34,3,1,'#cfe9ff');
- [[52,52],[8,60]].forEach(([x,y])=>{for(let i=-5;i<=5;i++)for(let k=-5;k<=5;k++)if(Math.hypot(i,k)<5&&Math.hypot(i,k)>2)px(g,x+i,y+k,1,1,'#f7d23a');px(g,x-1,y-1,3,3,'#6b4416')});
- for(let y=70;y<H;y++)for(let x=0;x<W;x++)px(g,x,y,1,1,GR[Math.min(3,((y-70)/6+r())|0)]);for(let i=0;i<10;i++)blob(g,r()*W,76+r()*12,5,4,DG,r)})();
 (()=>{const g=cv('c-gr',240,14),r=RN(2);px(g,0,6,240,8,'#a7e05f');for(let x=0;x<240;x++){const h=r()*6|0;px(g,x,6-h,1,h+1,'#a7e05f');if(r()>.6)px(g,x,8+r()*5|0,1,1,'#8fcc4b')}})();
 
 
