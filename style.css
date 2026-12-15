@@ -1,4 +1,6 @@
 ﻿:root {
+  /* escala global da interface (0.65 = todos os elementos 35% menores) */
+  --ui-scale: 0.65;
   --paper: #f5f5f1;
   --ink: #1f1f1d;
   --grey: #8c8c87;
@@ -12,6 +14,9 @@
 * {
   box-sizing: border-box;
   margin: 0;
+}
+html {
+  zoom: var(--ui-scale);
 }
 body {
   font: 400 22.5px/1.55 var(--sans);
@@ -225,7 +230,8 @@ nav.solid .white {
 /* hero */
 .hero {
   position: relative;
-  height: max(100vh, 896px);
+  /* compensa o zoom global para o hero continuar ocupando a tela inteira */
+  height: max(calc(100vh / var(--ui-scale)), 896px);
   min-height: 896px;
   background: #1b8ff0;
   overflow: hidden;
