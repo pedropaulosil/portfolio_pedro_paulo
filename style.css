@@ -243,6 +243,29 @@ nav.solid .white {
   object-fit: cover;
   object-position: 70% 100%;
 }
+/* copas das árvores: balanço lento em looping (o canvas é desenhado uma única vez, sem borrar) */
+@keyframes treeSway {
+  0%, 100% { translate: calc(var(--sway) * -1) 0; }
+  50% { translate: var(--sway) 0; }
+}
+/* a força acompanha o tamanho do canvas (porcentagem), então o balanço fica igual em qualquer tela */
+#c-trees-a {
+  --sway: .42%;
+  animation: treeSway 12.5s ease-in-out -3s infinite;
+}
+#c-trees-b {
+  --sway: .26%;
+  animation: treeSway 15.5s ease-in-out -7.5s infinite;
+}
+#c-trees-c {
+  --sway: .55%;
+  animation: treeSway 18s ease-in-out -11s infinite;
+}
+/* o balanço roda no compositor: nada de redesenhar o canvas a cada quadro */
+#c-trees-a, #c-trees-b, #c-trees-c { will-change: translate; }
+@media (prefers-reduced-motion: reduce) {
+  #c-trees-a, #c-trees-b, #c-trees-c { animation: none; }
+}
 .hero .txt {
   position: absolute;
   left: max(24px, calc(50% - 800px));

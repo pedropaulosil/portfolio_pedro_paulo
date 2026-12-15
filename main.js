@@ -40,7 +40,7 @@ $$('.frame,.cols,.prf,.work,.stats,.tl li,.flt,.cd,.game,.bez').forEach(rv);
 $$('.tl li').forEach((el,i)=>el.style.transitionDelay=(i*70)+'ms');
 
 /* parallax do céu */
-if(!reduce&&matchMedia('(pointer:fine)').matches){const hc=$('#c-hero'),hs=$('#c-steam'),hb=$('#c-birds');$('.hero').addEventListener('pointermove',e=>{const t=`translate3d(${(e.clientX/innerWidth-.5)*-14}px,${(e.clientY/innerHeight-.5)*-8}px,0) scale(1.05)`;hc.style.transform=t;if(hs)hs.style.transform=t;if(hb)hb.style.transform=t})}
+if(!reduce&&matchMedia('(pointer:fine)').matches){const hc=$('#c-hero'),hs=$('#c-steam'),hb=$('#c-birds'),hk=$('#c-sky'),ta=$('#c-trees-a'),tb=$('#c-trees-b'),tc=$('#c-trees-c');$('.hero').addEventListener('pointermove',e=>{const t=`translate3d(${(e.clientX/innerWidth-.5)*-14}px,${(e.clientY/innerHeight-.5)*-8}px,0) scale(1.05)`;hc.style.transform=t;if(hs)hs.style.transform=t;if(hb)hb.style.transform=t;if(hk)hk.style.transform=t;[ta,tb,tc].forEach(c=>{if(c)c.style.transform=t})})}
 
 /* janela de detalhes do projeto */
 const DL=$('#dlg');let cur=0;

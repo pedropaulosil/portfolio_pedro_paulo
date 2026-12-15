@@ -12,19 +12,32 @@ function setPal(n){[CL,GR,DG]=PAL[n?1:0]}
 function cloud(g,x,y,rx,ry,r){blob(g,x,y,rx,ry,CL,r);blob(g,x-rx*.5,y+ry*.2,rx*.55,ry*.7,CL,r);blob(g,x+rx*.55,y+ry*.15,rx*.5,ry*.65,CL,r)}
 
 /* ===== hero (render 2x: 960x540) ===== */
-function drawHero(N){
- const S=2,W=480,H=270,CW=W*S,CH=H*S,g=cv('c-hero',CW,CH),r=RN(7);
+/* a cena é dividida em camadas: céu (nuvens animadas), mundo e copas das árvores (animadas) */
+const CLOUDS=[[270,56,72,34],[156,136,60,20],[40,116,44,16],[396,60,44,22],[300,142,56,18],[120,82,36,12],[446,132,40,14]];
+const TREE_CLUMPS=[
+ [84,112,44,28,'GR',100,'GR0',0],[54,128,24,16,'DG',32,'GR1',0],[116,126,24,16,'DG',32,'GR1',0],
+ [22,144,22,16,'GR',36,'GR0',1],
+ [410,20,68,40,'DG',150,'GR1',2],[464,60,44,52,'DG',130,'GR1',2],[340,14,52,28,'DG',84,'GR1',2],
+ [380,84,40,28,'DG',58,'GR1',2],[430,130,48,28,'DG',58,'GR1',2],
+ [430,24,32,18,'GR',64,'GR0',2],[380,8,28,16,'GR',42,'GR0',2],[472,100,20,24,'GR',34,'GR0',2],[356,34,24,14,'GR',26,'GR0',2]
+];
+function drawHero(N,part,target){
+ part=part||'world';
+ const S=2,W=480,H=270,CW=W*S,CH=H*S;
+ const canvas=target||document.getElementById(part==='sky'?'c-sky':'c-hero');
+ canvas.width=CW;canvas.height=CH;
+ const g=canvas.getContext('2d'),r=RN(7),sky=part==='sky',world=part==='world';
  const R=(a,b)=>a+r()*(b-a),cl=(v,a,b)=>v<a?a:v>b?b:v;
  // tudo é desenhado em coordenadas de 480x270 e multiplicado por S: mesma cena, o dobro de pixels.
  const Q=(x,y,w,h,c)=>px(g,x*S,y*S,w*S,h*S,c);
  const B=(x,y,rx,ry,c,j)=>blob(g,x*S,y*S,Math.max(1,Math.round(rx*S)),Math.max(1,Math.round(ry*S)),c,r,j);
- const C=(x,y,rx,ry)=>{B(x,y,rx,ry,CL,.15);B(x-rx*.55,y+ry*.22,rx*.55,ry*.72,CL,.15);B(x+rx*.58,y+ry*.16,rx*.5,ry*.66,CL,.15);B(x+rx*.04,y-ry*.42,rx*.62,ry*.52,CL,.15)};
  // folhagem: massa + tufos de luz em cima + sombra embaixo + brilho opcional
  const lf=(x,y,rx,ry,cols,n,hi)=>{B(x,y,rx,ry,cols);
   for(let i=0;i<n;i++){const a=r()*6.283,d=Math.sqrt(r())*.95,qx=x+Math.cos(a)*rx*d,qy=y+Math.sin(a)*ry*d;
    Q(qx,qy,R(.8,2.2),R(.6,1.4),qy<y-ry*.15?cols[0]:qy>y+ry*.3?cols[cols.length-1]:cols[1])}
   if(hi)for(let i=0;i<n*.45;i++){const a=r()*6.283,d=Math.sqrt(r())*.85;Q(x+Math.cos(a)*rx*d,y+Math.sin(a)*ry*d*.9,R(.6,1.5),R(.5,1),hi)}};
 
+ if(sky){
  // céu: 56 faixas com serrilhado de 1px entre elas
  const sk=N?[[8,16,46],[44,76,140]]:[[27,140,238],[116,200,248]],nb=56,bh=194*S/nb,cs=[];
  for(let i=0;i<nb;i++){const t=i/(nb-1),f=k=>Math.round(sk[0][k]+(sk[1][k]-sk[0][k])*t);cs[i]=`rgb(${f(0)},${f(1)},${f(2)})`;px(g,0,Math.floor(i*bh),CW,Math.ceil(bh)+1,cs[i])}
@@ -37,9 +50,9 @@ function drawHero(N){
   B(116,44,13,13,['#fffbe0','#efe9b8','#d9d29a'],.1);
   const qq=RN(21);for(let i=0;i<30;i++){const a=qq()*6.283,d=Math.sqrt(qq())*11;px(g,(116+Math.cos(a)*d)*S,(44+Math.sin(a)*d)*S,2,2,qq()>.5?'#cfc78a':'#e6dda8')}}
 
- // nuvens com mais volumes
- [[270,56,72,34],[156,136,60,20],[40,116,44,16],[396,60,44,22],[300,142,56,18],[120,82,36,12],[446,132,40,14]].forEach(c=>C(...c));
+ }
 
+ if(world){
  // cidade: silhuetas ao fundo, prédios e torre
  const bc=N?['#31456e','#3d5688','#283a5e']:['#6b93c4','#86a9d3','#4a77ac'];
  for(let x=34;x<330;x+=9){const h=8+r()*26|0;Q(x,176-h,7,h+10,N?'#22335a':'#a9c6e6')}
@@ -79,14 +92,11 @@ function drawHero(N){
  // árvores da esquerda
  Q(80,128,8,64,'#6b4a2b');Q(85,128,3,64,'#4b321c');
  for(let i=0;i<90;i++){const y=R(130,192);Q(80+R(0,8),y,.5,R(1,3),r()>.5?'#7d5a36':'#3a2716')}
- lf(84,112,44,28,GR,100,GR[0]);lf(54,128,24,16,DG,32,GR[1]);lf(116,126,24,16,DG,32,GR[1]);
- Q(18,156,6,36,'#6b4a2b');lf(22,144,22,16,GR,36,GR[0]);
+ Q(18,156,6,36,'#6b4a2b');
 
  // árvore grande da direita
  for(let y=0;y<212;y+=.5){const fl=Math.max(0,y-188)*.7,x0=412-y*.08-fl,x1=468-y*.14+fl*.6;
   for(let x=x0;x<x1;x+=.5){const e=(x-x0)|0,f=r();Q(x,y,.5,.5,f>.93?'#8a6238':(e%7<2||x1-x<4)?'#4b321c':e%5===0?'#8a6238':'#6b4a2b')}}
- lf(410,20,68,40,DG,150,GR[1]);lf(464,60,44,52,DG,130,GR[1]);lf(340,14,52,28,DG,84,GR[1]);lf(380,84,40,28,DG,58,GR[1]);lf(430,130,48,28,DG,58,GR[1]);
- lf(430,24,32,18,GR,64,GR[0]);lf(380,8,28,16,GR,42,GR[0]);lf(472,100,20,24,GR,34,GR[0]);lf(356,34,24,14,GR,26,GR[0]);
 
  // laptop e sombra
  B(352,248,76,9,N?['#1b3a2a','#14301f']:['#2a6b2a','#1f5a22'],.1);
@@ -191,6 +201,7 @@ function drawHero(N){
 
  // vaga-lumes e luzes noturnas
  if(N){for(let i=0;i<46;i++){const x=R(0,W),y=R(140,248);Q(x,y,.8,.8,'#ffe98a');if(r()>.65)Q(x-.4,y-.4,1.6,1.6,'#ffe98a55')}}
+ }
 }
 
 /* ===== cenas dos capítulos (também usadas na capa do projeto) ===== */
@@ -350,7 +361,71 @@ function steamLoop(){
  requestAnimationFrame(paint);
 }
 
-const Art={theme(n){setPal(n);drawHero(n);drawDeco();setPal(0)}};Art.theme(0);steamLoop();
+/* ===== nuvens (deriva contínua) e copas das árvores (balanço em CSS) ===== */
+const Nature=(()=>{
+ const S=2,W=480,H=270,CW=W*S,CH=H*S,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let base=null,skyG=null,clouds=[],on=false;
+ const el=id=>document.getElementById(id);
+ // sprite de nuvem: mesma receita de antes, mas em canvas próprio para poder deslizar
+ function cloudSprite(cx,cy,rx,ry,seed){
+  const pad=10,w=Math.ceil((rx+pad)*2*S),h=Math.ceil((ry+pad)*2*S),c=document.createElement('canvas');
+  c.width=w;c.height=h;
+  const g=c.getContext('2d'),r=RN(seed),bx=(rx+pad)*S,by=(ry+pad)*S;
+  const bl=(dx,dy,ax,ay)=>blob(g,Math.round(bx+dx*S),Math.round(by+dy*S),Math.max(1,Math.round(ax*S)),Math.max(1,Math.round(ay*S)),CL,r,.15);
+  bl(0,0,rx,ry);bl(-rx*.55,ry*.22,rx*.55,ry*.72);bl(rx*.58,ry*.16,rx*.5,ry*.66);bl(rx*.04,-ry*.42,rx*.62,ry*.52);
+  // velocidade quase igual entre as nuvens: mantém o céu sempre povoado (sem "vazios" longos)
+  return {cv:c,bx,by,x:cx,y:cy,ph:r()*6.283,speed:.0016*(.96+r()*.08),bob:1+r()*1.2};
+ }
+ // sprite de folhagem: o sorteio dos tufos é fixo, então some o "chiado" entre quadros
+ function leafSprite(cx,cy,rx,ry,cols,n,hi,seed){
+  const pad=6,w=Math.ceil((rx+pad)*2*S),h=Math.ceil((ry+pad)*2*S),c=document.createElement('canvas');
+  c.width=w;c.height=h;
+  const g=c.getContext('2d'),r=RN(seed),bx=(rx+pad)*S,by=(ry+pad)*S;
+  blob(g,Math.round(bx),Math.round(by),Math.max(1,Math.round(rx*S)),Math.max(1,Math.round(ry*S)),cols,r);
+  for(let i=0;i<n;i++){const a=r()*6.283,d=Math.sqrt(r())*.95,qx=Math.cos(a)*rx*d,qy=Math.sin(a)*ry*d;
+   px(g,Math.round(bx+qx*S),Math.round(by+qy*S),(.8+r()*1.4)*S,(.6+r()*.8)*S,qy<-ry*.15?cols[0]:qy>ry*.3?cols[cols.length-1]:cols[1])}
+  if(hi)for(let i=0;i<n*.45;i++){const a=r()*6.283,d=Math.sqrt(r())*.85;
+   px(g,Math.round(bx+Math.cos(a)*rx*d*S),Math.round(by+Math.sin(a)*ry*d*.9*S),(.6+r()*.9)*S,(.5+r()*.5)*S,hi)}
+  return {cv:c,bx,by,x:cx,y:cy};
+ }
+ function build(n){
+  const sk=el('c-sky'),tl=[el('c-trees-a'),el('c-trees-b'),el('c-trees-c')];
+  if(!sk||tl.some(c=>!c))return;
+  // céu parado (gradiente, estrelas e lua) num canvas fora da tela
+  base=document.createElement('canvas');drawHero(n,'sky',base);
+  clouds=CLOUDS.map((c,i)=>cloudSprite(c[0],c[1],c[2],c[3],101+i*7));
+  sk.width=CW;sk.height=CH;skyG=sk.getContext('2d');
+  // uma camada por árvore: cada copa pode balançar no seu ritmo (o desenho é feito uma única vez)
+  const gs=tl.map(c=>{c.width=CW;c.height=CH;return c.getContext('2d')});
+  TREE_CLUMPS.forEach((c,i)=>{
+   const cols=c[4]==='GR'?GR:DG,hi=c[6]==='GR0'?GR[0]:GR[1];
+   const s=leafSprite(c[0],c[1],c[2],c[3],cols,c[5],hi,211+i*13);
+   gs[c[7]].drawImage(s.cv,Math.round(s.x*S-s.bx),Math.round(s.y*S-s.by));
+  });
+  paintSky(performance.now());
+ }
+ function paintSky(t){
+  if(!base)return;
+  skyG.clearRect(0,0,CW,CH);
+  skyG.drawImage(base,0,0);
+  const span=W+120;
+  for(const c of clouds){
+   const x=(((c.x+t*c.speed+60)%span)+span)%span-60;
+   const y=c.y+(Math.sin(t*.00021+c.ph)-Math.sin(c.ph))*c.bob;
+   // sem arredondar: a deriva fica contínua (sem "pulos" de 1px)
+   skyG.drawImage(c.cv,x*S-c.bx,y*S-c.by);
+  }
+ }
+ function start(){
+  if(on)return;on=true;
+  if(reduce)return;
+  requestAnimationFrame(function tick(t){paintSky(t);requestAnimationFrame(tick)});
+ }
+ return {build,start};
+})();
+
+const Art={theme(n){setPal(n);drawHero(n,'world');drawDeco();Nature.build(n);setPal(0)}};
+Art.theme(0);Nature.start();steamLoop();
 
 /* ===== passarinhos no céu (camada própria) ===== */
 function birdsLoop(){
