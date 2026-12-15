@@ -1,6 +1,6 @@
 ﻿:root {
-  /* escala global da interface (0.65 = todos os elementos 35% menores) */
-  --ui-scale: 0.65;
+  /* escala global da interface (0.78 = 20% maior que a escala anterior de 0.65) */
+  --ui-scale: 0.78;
   --paper: #f5f5f1;
   --ink: #1f1f1d;
   --grey: #8c8c87;
