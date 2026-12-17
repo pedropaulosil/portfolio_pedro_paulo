@@ -107,11 +107,21 @@ nav .in {
   font: 400 45px var(--serif);
   color: #fff;
   letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 .nl {
   display: flex;
   gap: 13px;
   align-items: center;
+  flex: 0 0 auto;
+}
+.grp,
+.pill,
+.nl .white,
+.tg,
+.mb {
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 .grp {
   position: relative;
@@ -151,9 +161,10 @@ nav .in {
   content: "";
   position: absolute;
   left: -1px;
-  top: 7px;
-  height: 20px;
+  top: 50%;
+  height: 22px;
   border-left: 1px solid #ffffff40;
+  transform: translateY(-50%);
 }
 .grp .nvi {
   position: absolute;
@@ -171,6 +182,10 @@ nav .in {
     transform 0.34s cubic-bezier(0.22, 0.8, 0.26, 1),
     width 0.34s cubic-bezier(0.22, 0.8, 0.26, 1),
     opacity 0.2s;
+}
+/* reposicionamento sem animação (resize, fontes, primeiro aparecimento) */
+.grp .nvi.snap {
+  transition: none;
 }
 nav.solid .grp .nvi {
   background: #00000016;
@@ -225,6 +240,17 @@ nav.solid .white {
   .grp,
   .pill {
     display: none;
+  }
+}
+/* telas estreitas: some o botão do meio, o menu hambúrguer cobre o contato */
+@media (max-width: 520px) {
+  .nl .white {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  .logo {
+    font-size: 36px;
   }
 }
 /* hero */
@@ -1218,15 +1244,18 @@ dialog .x:hover {
 }
 .tg,
 .mb {
-  height: 52px;
-  min-width: 52px;
-  border-radius: 10px;
+  height: 60px;
+  min-width: 60px;
+  padding: 0;
+  border-radius: 12px;
   border: 1px solid #ffffff30;
   background: #1a74c844;
   color: #fff;
-  font-size: 20px;
+  font-size: 21px;
   cursor: pointer;
   backdrop-filter: blur(8px);
+  display: inline-grid;
+  place-items: center;
 }
 nav.solid .tg,
 nav.solid .mb {
@@ -1241,7 +1270,7 @@ nav.solid .mb {
 .mnav {
   display: none;
   position: absolute;
-  top: 88px;
+  top: 104px;
   left: 12px;
   right: 12px;
   flex-direction: column;
@@ -2407,6 +2436,9 @@ nav.open .mb {
 @media (prefers-reduced-motion: reduce) {
   .ripple {
     display: none;
+  }
+  .grp .nvi {
+    transition: opacity 0.2s;
   }
   .dark:hover,
   .white:hover,

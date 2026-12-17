@@ -20,18 +20,21 @@ $$('#mnav a').forEach(a=>a.onclick=()=>menu(false));
 let navInd=null;
 {const box=$('.grp');
  if(box&&links.length){const sp=document.createElement('span');sp.className='nvi';sp.setAttribute('aria-hidden','true');box.prepend(sp);
-  const as=$$('a',box);let active=as.find(a=>a.classList.contains('on'))||null,hov=null;
-  const move=a=>{if(!a)return;const b=box.getBoundingClientRect(),r=a.getBoundingClientRect();sp.style.width=Math.max(0,r.width-6)+'px';sp.style.transform=`translateX(${(r.left-b.left+3).toFixed(1)}px)`};
-  const show=a=>{if(!a){sp.style.opacity='0';return}move(a);sp.style.opacity='1'};
+  const as=$$('a',box);let active=as.find(a=>a.classList.contains('on'))||null,hov=null,seen=false;
+  /* o html tem zoom global: getBoundingClientRect devolve pixels visuais (já reduzidos),
+     então convertemos para a escala local do marcador antes de posicionar */
+  const zoom=()=>box.currentCSSZoom||(box.offsetWidth?box.getBoundingClientRect().width/box.offsetWidth:1)||1;
+  const move=a=>{const b=box.getBoundingClientRect(),r=a.getBoundingClientRect(),k=zoom();sp.style.width=Math.max(0,r.width/k-6).toFixed(2)+'px';sp.style.transform=`translateX(${((r.left-b.left)/k-box.clientLeft+3).toFixed(2)}px)`};
+  const show=(a,instant)=>{if(!a){sp.style.opacity='0';seen=false;return}if(instant||!seen){sp.classList.add('snap');move(a);void sp.offsetWidth;sp.classList.remove('snap')}else move(a);seen=true;sp.style.opacity='1'};
   as.forEach(a=>{a.addEventListener('pointerenter',()=>{hov=a;show(a)});a.addEventListener('focus',()=>{hov=a;show(a)});a.addEventListener('blur',()=>{hov=null;show(active)})});
   box.addEventListener('pointerleave',()=>{hov=null;show(active)});
-  addEventListener('resize',()=>show(hov||active));
-  navInd={sync(){active=as.find(a=>a.classList.contains('on'))||null;show(hov||active)}};
+  let rz;addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>show(hov||active,true))});
+  navInd={sync(instant){active=as.find(a=>a.classList.contains('on'))||null;show(hov||active,instant)}};
  }}
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id));if(navInd)navInd.sync()}}),{rootMargin:'-45% 0px -50% 0px'});
 ['plataforma','trajetoria','projetos','stack','contato'].forEach(id=>spy.observe(document.getElementById(id)));
-if(navInd)navInd.sync();
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>navInd&&navInd.sync());
+if(navInd)navInd.sync(1);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>navInd&&navInd.sync(1));
 onScroll();
 
 /* aparecer ao rolar */
